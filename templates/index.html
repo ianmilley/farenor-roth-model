@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farenor Roth Conversion Model</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">FARENOR</div>
+  <div class="subtitle">Roth Conversion Research Model</div><div class="version-badge">Model {{ model_version }} · {{ tax_basis_year }} tax basis</div>
+</header>
+
+<main class="wrap">
+<section class="intro">
+  <div class="eyebrow">Independent applied financial research</div>
+  <h1>Roth Conversion Research Model</h1>
+  <p>Explore how asset composition, conversion timing, taxes, ACA costs, Medicare/IRMAA, RMDs and withdrawal sequencing affect modeled lifetime wealth. Enter one household scenario; the model compares no conversion with six annual Roth-conversion levels.</p>
+  <div class="research-disclosure"><strong>Research use only.</strong> This model is provided for educational and analytical purposes. It does not provide investment, financial, tax, legal or accounting advice. Outputs are hypothetical modeled results based on stated assumptions, not recommendations or predictions. Verify material decisions independently and with appropriately qualified professionals.</div>
+</section>
+{% if error %}
+<div class="form-error">{{ error }}</div>
+{% endif %}
+
+<form method="post" class="panel" id="model-form">
+<div class="section-title">Household & balances</div>
+<div class="grid">
+<label>State of residence
+<select name="state_of_residence" required>
+<option value="">Select state…</option>
+{% for state in states %}
+<option value="{{ state }}" {{ 'selected' if inputs.state_of_residence == state else '' }}>{{ state }}</option>
+{% endfor %}
+</select>
+</label>
+<label>Current age <span class="help" title="Modeled age for both spouses in this version.">?</span><input name="starting_age" type="number" min="18" max="100" min="0" max="100" value="{{ inputs.starting_age }}"></label>
+<label>Projection end age <span class="help" title="Final age included in the projection.">?</span><input name="ending_age" type="number" min="19" max="120" min="0" max="100" value="{{ inputs.ending_age }}"></label>
+<label>Traditional IRA <span class="help" title="Starting pretax IRA balance.">?</span><input class="money-input" name="ira_balance" value="{{ number(inputs.ira_balance) }}"></label>
+<label>Roth IRA<input class="money-input" name="roth_balance" value="{{ number(inputs.roth_balance) }}"></label>
+<label>Brokerage<input class="money-input" name="brokerage_balance" value="{{ number(inputs.brokerage_balance) }}"></label>
+<label>Brokerage cost basis <span class="help" title="Starting tax basis used to estimate realized capital gains when brokerage assets are sold.">?</span><input class="money-input" name="brokerage_cost_basis" value="{{ number(inputs.brokerage_cost_basis) }}"></label>
+</div>
+
+<div class="section-title">Income & spending</div>
+<div class="grid">
+<label>Annual other income<input class="money-input" name="income" value="{{ number(inputs.income) }}"></label>
+<label>Annual spending <span class="help" title="Starting annual household spending in 2026 dollars; inflated thereafter.">?</span><input class="money-input" name="annual_expenses" value="{{ number(inputs.annual_expenses) }}"></label>
+<label>Social Security / month<input class="money-input" name="social_security_monthly" value="{{ number(inputs.social_security_monthly) }}"></label>
+<label>Social Security start age<input name="social_security_start_age" type="number" min="0" max="100" value="{{ inputs.social_security_start_age }}"></label>
+<label>Pension / month<input class="money-input" name="pension_monthly" value="{{ number(inputs.pension_monthly) }}"></label>
+<label>Pension start age<input name="pension_start_age" type="number" min="0" max="100" value="{{ inputs.pension_start_age }}"></label>
+</div>
+
+<div class="section-title">Model assumptions</div>
+<div class="grid">
+<label>Investment return %<input name="investment_return" value="{{ '%.2f'|format(inputs.investment_return*100) }}"></label>
+<label>Inflation %<input name="inflation_rate" value="{{ '%.2f'|format(inputs.inflation_rate*100) }}"></label>
+<label>Brokerage dividend yield %<input name="brokerage_dividend_yield" value="{{ '%.2f'|format(inputs.brokerage_dividend_yield*100) }}"></label>
+<label>ACA benchmark premium <span class="help" title="Starting annual benchmark Marketplace premium before premium tax credits.">?</span><input class="money-input" name="aca_benchmark_premium" value="{{ number(inputs.aca_benchmark_premium) }}"></label>
+<label>ACA household size<input name="aca_household_size" type="number" min="1" max="10" min="1" max="20" value="{{ inputs.aca_household_size }}"></label>
+</div>
+
+<div class="section-title">Conversion window</div>
+<div class="grid two">
+<label>Conversion start age <span class="help" title="First age at which all conversion scenarios begin.">?</span><input name="roth_conversion_start_age" type="number" min="18" max="100" min="0" max="100" value="{{ inputs.roth_conversion_start_age }}"></label>
+<label>Conversion end age <span class="help" title="Last age at which all conversion scenarios continue.">?</span><input name="roth_conversion_end_age" type="number" min="18" max="100" min="0" max="100" value="{{ inputs.roth_conversion_end_age }}"></label>
+</div>
+<div class="strategy-note">Each run tests $25k, $50k, $75k, $100k, $150k and $200k annual conversions automatically.</div>
+<div class="form-actions"><button class="primary" type="submit">Run comparison</button><button class="tertiary" type="button" id="reset-defaults">Reset defaults</button></div>
+</form>
+
+{% if ran %}
+<section class="results">
+<div class="result-heading">
+  <div>
+    <div class="section-title">Strategy comparison</div>
+    <h2>Real wealth by age</h2>
+  </div>
+  <div class="best-callout">
+    <span>Highest modeled ending real wealth</span>
+    <strong>{{ best.label }}/yr</strong>
+    <small>{{ money(best.ending_real_wealth) }}</small>
+  </div>
+</div>
+
+<div class="result-note">These are comparative modeled outcomes under the assumptions entered. A higher result is not a recommendation to use that conversion strategy.</div>
+<div class="chartbox">
+  <div class="chart-head">
+    <span>Real portfolio value</span>
+    <span>Conversion window: age {{ inputs.roth_conversion_start_age }}–{{ inputs.roth_conversion_end_age }}</span>
+  </div>
+
+  <div class="legend" aria-label="Chart scenarios">
+    {% for s in chart.series %}
+      <button type="button"
+              class="legend-item"
+              data-series="{{ s.class_name }}"
+              data-label="{{ s.label }}"
+              aria-pressed="false">
+        <i class="legend-line {{ s.class_name }}"></i>{{ s.label }}
+      </button>
+    {% endfor %}
+  </div>
+
+  <svg viewBox="0 0 920 350" role="img" aria-label="Real wealth by age for each Roth conversion strategy">
+    {% for tick in chart.y_ticks %}
+      <line x1="{{ chart.left }}" y1="{{ tick.y }}" x2="{{ chart.right }}" y2="{{ tick.y }}" class="gridline"/>
+      <text x="{{ chart.left - 10 }}" y="{{ tick.y + 4 }}" text-anchor="end" class="axis-label">{{ tick.label }}</text>
+    {% endfor %}
+
+    <line x1="{{ chart.left }}" y1="{{ chart.bottom }}" x2="{{ chart.right }}" y2="{{ chart.bottom }}" class="axis"/>
+    <line x1="{{ chart.left }}" y1="{{ chart.top }}" x2="{{ chart.left }}" y2="{{ chart.bottom }}" class="axis"/>
+
+    {% for tick in chart.age_ticks %}
+      <line x1="{{ tick.x }}" y1="{{ chart.bottom }}" x2="{{ tick.x }}" y2="{{ chart.bottom + 5 }}" class="axis"/>
+      <text x="{{ tick.x }}" y="{{ chart.bottom + 22 }}" text-anchor="middle" class="axis-label">{{ tick.age }}</text>
+    {% endfor %}
+
+    {% for s in chart.series %}
+      <polyline points="{{ s.points }}"
+                class="wealth-line {{ s.class_name }}"
+                data-series="{{ s.class_name }}"
+                data-label="{{ s.label }}"/>
+      <polyline points="{{ s.points }}"
+                class="wealth-hit"
+                data-series="{{ s.class_name }}"
+                data-label="{{ s.label }}"
+                tabindex="0"
+                role="button"
+                aria-label="{{ s.label }} annual conversion scenario"/>
+    {% endfor %}
+
+    <g id="chart-tooltip" class="chart-tooltip" visibility="hidden" pointer-events="none">
+      <rect x="0" y="0" rx="4" width="122" height="30"></rect>
+      <text x="61" y="20" text-anchor="middle"></text>
+    </g>
+  </svg>
+</div>
+
+<div class="table-title">Comparison table</div>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>Annual conversion</th>
+<th>Ending real wealth</th>
+<th>vs. no conversion</th>
+<th>Lifetime federal tax</th>
+<th>Lifetime state tax</th>
+<th>ACA premiums</th>
+<th>Medicare premiums</th>
+<th>Lifetime RMDs</th>
+<th>Total converted</th>
+<th>Funding status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="baseline-row">
+<td>No conversion</td>
+<td>{{ money(baseline_summary["Ending Real Wealth"]) }}</td>
+<td>—</td>
+<td>{{ money(baseline_summary["Lifetime Federal Tax"]) }}</td>
+<td>{{ money(baseline_summary["Lifetime State Tax"]) }}</td>
+<td>{{ money(baseline_summary["Lifetime ACA Premium"]) }}</td>
+<td>{{ money(baseline_summary["Lifetime Medicare Premium"]) }}</td>
+<td>{{ money(baseline_summary["Lifetime RMDs"]) }}</td>
+<td>{{ money(baseline_summary["Total Conversion"]) }}</td>
+<td>{{ "Funded" if baseline_summary["Total Unfunded Cash Need"] < 0.01 else "Unfunded from age " ~ baseline_summary["First Unfunded Age"] }}</td>
+</tr>
+{% for s in strategies %}
+<tr class="{{ 'best-row' if s.amount==best.amount else '' }}">
+<td>{{ s.label }}/yr</td>
+<td>{{ money(s.ending_real_wealth) }}</td>
+<td class="{{ 'positive' if s.delta_real_wealth>=0 else 'negative' }}">{{ '+' if s.delta_real_wealth>=0 else '' }}{{ money(s.delta_real_wealth) }}</td>
+<td>{{ money(s.lifetime_federal_tax) }}</td>
+<td>{{ money(s.lifetime_state_tax) }}</td>
+<td>{{ money(s.lifetime_aca) }}</td>
+<td>{{ money(s.lifetime_medicare) }}</td>
+<td>{{ money(s.lifetime_rmds) }}</td>
+<td>{{ money(s.total_conversion) }}</td>
+<td>{{ "Funded" if s.unfunded_cash_need < 0.01 else "Unfunded from age " ~ s.first_unfunded_age }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+<details class="model-integrity">
+<summary>Cash-flow integrity</summary>
+<p>Annual taxes, ACA cost, realized brokerage gains, withdrawals and conversion capacity are solved iteratively so the tax bill reflects the withdrawals actually required to fund it. Cash that exceeds annual spending and tax needs—including excess RMD cash—is reinvested in brokerage rather than removed from modeled wealth. Scenarios that cannot fully fund projected cash needs are explicitly flagged.</p>
+</details>
+
+<details class="state-methodology">
+<summary>Tax methodology and model limitations</summary>
+<p>The model uses 2026 married-filing-jointly federal and state tax structures as its base. Federal ordinary-income brackets, long-term capital-gain thresholds and standard deductions are indexed with the model inflation assumption. Current-law age-65 deductions are included, including the enhanced senior deduction through its scheduled 2028 expiration. The 3.8% Net Investment Income Tax is included where applicable.</p>
+<p>ACA calculations use Marketplace household MAGI, including nontaxable Social Security. For 2026 coverage the model uses the 2025 HHS poverty guidelines; 2027 uses the 2026 guidelines, with later years modeled by inflation. The user-entered 2026 benchmark premium is inflated with the general inflation assumption.</p>
+<p>RMD start age is user-selectable as 73 or 75 and the IRS Uniform Lifetime Table is used. Roth IRAs are not assigned lifetime RMDs.</p>
+<p>State tax is modeled from 2026 state structures. State Social Security taxation, local income taxes, partial retirement exclusions/credits, personal exemptions, surtaxes and special deductions are not fully modeled.</p>
+<p>The federal model assumes married filing jointly and treats both spouses as the modeled age. ACA coverage ends for the modeled household at age 65. From age 65, the model includes Part B premiums and Part B/Part D IRMAA using the standard two-tax-year MAGI lookback. The 2026 CMS thresholds and premiums are the base and are projected forward with the model inflation assumption. Part D base-plan premiums, Medigap/Medicare Advantage premiums, deductibles and medical out-of-pocket costs are not modeled.</p>
+</details>
+
+<div class="download-row">
+<form method="post" action="/download-summary">
+{% for key,value in request.form.items() %}
+<input type="hidden" name="{{ key }}" value="{{ value }}">
+{% endfor %}
+<button class="secondary" type="submit">Download comparison CSV</button>
+</form>
+
+<form method="post" action="/download-full-audit">
+{% for key,value in request.form.items() %}
+<input type="hidden" name="{{ key }}" value="{{ value }}">
+{% endfor %}
+<button class="secondary audit" type="submit">Download full model audit CSV</button>
+</form>
+</div>
+<div class="audit-note">Full audit export includes every year for the no-conversion baseline and all six conversion strategies, with balances, withdrawals, MAGI, taxes, ACA, RMDs, conversions, basis/gains and real/nominal portfolio values.</div>
+</section>
+{% endif %}
+
+<section class="production-notes">
+  <div class="section-title">Methodology & limitations</div>
+  <div class="method-grid">
+    <div><h3>Core methodology</h3><p>Married filing jointly; both spouses are treated as the same modeled age. Default spending order is Brokerage → Traditional IRA → Roth before RMD age. Annual cash flow is solved iteratively so taxable withdrawals, taxes, ACA costs and Medicare costs feed back into required withdrawals.</p></div>
+    <div><h3>Tax & health-cost basis</h3><p>Federal and state tax structures use a 2026 base. The model includes federal ordinary income tax, long-term capital-gain treatment, taxable Social Security, NIIT, ACA premium-tax-credit mechanics, Medicare Part B premiums, Part B/Part D IRMAA and IRS Uniform Lifetime RMD factors.</p></div>
+    <div><h3>Known simplifications</h3><p>Future law is not predicted. State Social Security taxation and some state retirement exclusions/credits are simplified. Local income taxes, Part D base premiums, Medigap/Medicare Advantage premiums, deductibles and medical out-of-pocket expenses are not modeled. State of residence is held constant.</p></div>
+    <div><h3>Model outputs</h3><p>Results are deterministic scenario comparisons, not forecasts. Investment return and inflation are user assumptions. The full audit CSV exposes annual balances, withdrawals, taxes, conversions, ACA, Medicare/IRMAA, RMDs and funding status.</p></div>
+  </div>
+  <p class="method-foot">Model {{ model_version }} · Tax basis {{ tax_basis_year }} · Farenor independent applied financial research.</p>
+</section>
+</main>
+
+<script>
+const moneyInputs=document.querySelectorAll('.money-input');
+const raw=v=>v.replace(/[^\d.-]/g,'');
+
+function fmt(el){
+  const v=raw(el.value);
+  if(v!=='' && !isNaN(Number(v))){
+    el.value=Math.round(Number(v)).toLocaleString('en-US');
+  }
+}
+
+moneyInputs.forEach(el=>{
+  fmt(el);
+  el.addEventListener('focus',()=>el.value=raw(el.value));
+  el.addEventListener('blur',()=>fmt(el));
+});
+
+document.getElementById('model-form').addEventListener('submit',()=>{
+  moneyInputs.forEach(el=>el.value=raw(el.value));
+});
+
+const chartBox=document.querySelector('.chartbox');
+const svg=chartBox ? chartBox.querySelector('svg') : null;
+const tooltip=document.getElementById('chart-tooltip');
+const visibleLines=[...document.querySelectorAll('.wealth-line')];
+const hitLines=[...document.querySelectorAll('.wealth-hit')];
+const legendItems=[...document.querySelectorAll('.legend-item')];
+let selectedSeries=null;
+
+function visibleFor(series){
+  return visibleLines.find(el=>el.dataset.series===series);
+}
+
+function legendFor(series){
+  return legendItems.find(el=>el.dataset.series===series);
+}
+
+function setHover(series,on){
+  if(selectedSeries) return;
+  const line=visibleFor(series);
+  if(line) line.classList.toggle('hovered',on);
+  const legend=legendFor(series);
+  if(legend) legend.classList.toggle('hovered',on);
+}
+
+function showTooltip(evt,label){
+  if(!tooltip || !svg) return;
+  const point=svg.createSVGPoint();
+  point.x=evt.clientX;
+  point.y=evt.clientY;
+  const svgPoint=point.matrixTransform(svg.getScreenCTM().inverse());
+
+  const width=122;
+  const vb=svg.viewBox.baseVal;
+  let x=svgPoint.x+12;
+  let y=svgPoint.y-38;
+
+  if(x+width>vb.width-6) x=svgPoint.x-width-12;
+  if(y<6) y=svgPoint.y+12;
+
+  tooltip.setAttribute('transform',`translate(${x},${y})`);
+  tooltip.querySelector('text').textContent=label;
+  tooltip.setAttribute('visibility','visible');
+}
+
+function hideTooltip(){
+  if(tooltip) tooltip.setAttribute('visibility','hidden');
+}
+
+function selectSeries(series){
+  selectedSeries=(selectedSeries===series) ? null : series;
+
+  visibleLines.forEach(line=>{
+    const isSelected=line.dataset.series===selectedSeries;
+    line.classList.toggle('selected',!!selectedSeries && isSelected);
+    line.classList.toggle('faded',!!selectedSeries && !isSelected);
+    line.classList.remove('hovered');
+  });
+
+  legendItems.forEach(item=>{
+    const isSelected=item.dataset.series===selectedSeries;
+    item.classList.toggle('selected',!!selectedSeries && isSelected);
+    item.classList.toggle('faded',!!selectedSeries && !isSelected);
+    item.classList.remove('hovered');
+    item.setAttribute('aria-pressed',isSelected ? 'true' : 'false');
+  });
+}
+
+hitLines.forEach(hit=>{
+  const series=hit.dataset.series;
+  const label=hit.dataset.label;
+
+  hit.addEventListener('mouseenter',evt=>{
+    setHover(series,true);
+    showTooltip(evt,`${label}/yr`);
+  });
+
+  hit.addEventListener('mousemove',evt=>{
+    showTooltip(evt,`${label}/yr`);
+  });
+
+  hit.addEventListener('mouseleave',()=>{
+    setHover(series,false);
+    hideTooltip();
+  });
+
+  hit.addEventListener('focus',()=>{
+    setHover(series,true);
+  });
+
+  hit.addEventListener('blur',()=>{
+    setHover(series,false);
+    hideTooltip();
+  });
+
+  hit.addEventListener('click',evt=>{
+    evt.stopPropagation();
+    selectSeries(series);
+  });
+
+  hit.addEventListener('keydown',evt=>{
+    if(evt.key==='Enter' || evt.key===' '){
+      evt.preventDefault();
+      selectSeries(series);
+    }
+  });
+});
+
+legendItems.forEach(item=>{
+  const series=item.dataset.series;
+
+  item.addEventListener('mouseenter',()=>setHover(series,true));
+  item.addEventListener('mouseleave',()=>setHover(series,false));
+  item.addEventListener('focus',()=>setHover(series,true));
+  item.addEventListener('blur',()=>setHover(series,false));
+  item.addEventListener('click',()=>selectSeries(series));
+});
+
+if(svg){
+  svg.addEventListener('click',evt=>{
+    if(evt.target===svg ||
+       evt.target.classList.contains('gridline') ||
+       evt.target.classList.contains('axis')){
+      if(selectedSeries) selectSeries(selectedSeries);
+    }
+  });
+}
+
+const resetButton=document.getElementById('reset-defaults');
+if(resetButton){resetButton.addEventListener('click',()=>{const d={state_of_residence:'',starting_age:'50',ending_age:'100',ira_balance:'1,500,000',roth_balance:'350,000',brokerage_balance:'750,000',brokerage_cost_basis:'375,000',income:'0',annual_expenses:'120,000',social_security_monthly:'3,500',social_security_start_age:'67',pension_monthly:'0',pension_start_age:'0',investment_return:'8.00',inflation_rate:'3.00',brokerage_dividend_yield:'0.00',aca_benchmark_premium:'24,000',aca_household_size:'2',rmd_start_age:'75',roth_conversion_start_age:'50',roth_conversion_end_age:'64'};Object.entries(d).forEach(([n,v])=>{const e=document.querySelector(`[name="${n}"]`);if(e)e.value=v;});window.scrollTo({top:0,behavior:'smooth'});});}
+</script>
+</body>
+</html>

@@ -1,0 +1,1050 @@
+{
+  "Alabama": {
+    "structure": "Graduated",
+    "deduction": 8500,
+    "brackets": [
+      [
+        0,
+        0.02
+      ],
+      [
+        1000,
+        0.04
+      ],
+      [
+        6000,
+        0.05
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Alaska": {
+    "structure": "No individual income tax",
+    "deduction": 0,
+    "brackets": [
+      [
+        0,
+        0
+      ]
+    ],
+    "ira_retirement_income_exempt": true,
+    "social_security_special_rules": false
+  },
+  "Arizona": {
+    "structure": "Flat",
+    "deduction": 16700,
+    "brackets": [
+      [
+        0,
+        0.025
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Arkansas": {
+    "structure": "Graduated",
+    "deduction": 4940,
+    "brackets": [
+      [
+        0,
+        0.02
+      ],
+      [
+        4600,
+        0.039
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "California": {
+    "structure": "Graduated",
+    "deduction": 11080,
+    "brackets": [
+      [
+        0,
+        0.01
+      ],
+      [
+        22158,
+        0.02
+      ],
+      [
+        52528,
+        0.04
+      ],
+      [
+        82904,
+        0.06
+      ],
+      [
+        115084,
+        0.08
+      ],
+      [
+        145448,
+        0.093
+      ],
+      [
+        742958,
+        0.103
+      ],
+      [
+        891542,
+        0.113
+      ],
+      [
+        1000000,
+        0.123
+      ],
+      [
+        1485906,
+        0.133
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Colorado": {
+    "structure": "Flat",
+    "deduction": 32200,
+    "brackets": [
+      [
+        0,
+        0.044
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": true
+  },
+  "Connecticut": {
+    "structure": "Graduated",
+    "deduction": 0,
+    "brackets": [
+      [
+        0,
+        0.02
+      ],
+      [
+        20000,
+        0.045
+      ],
+      [
+        100000,
+        0.055
+      ],
+      [
+        200000,
+        0.06
+      ],
+      [
+        400000,
+        0.065
+      ],
+      [
+        500000,
+        0.069
+      ],
+      [
+        1000000,
+        0.0699
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": true
+  },
+  "Delaware": {
+    "structure": "Graduated",
+    "deduction": 6500,
+    "brackets": [
+      [
+        2000,
+        0.022
+      ],
+      [
+        5000,
+        0.039
+      ],
+      [
+        10000,
+        0.048
+      ],
+      [
+        20000,
+        0.052
+      ],
+      [
+        25000,
+        0.0555
+      ],
+      [
+        60000,
+        0.066
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Florida": {
+    "structure": "No individual income tax",
+    "deduction": 0,
+    "brackets": [
+      [
+        0,
+        0
+      ]
+    ],
+    "ira_retirement_income_exempt": true,
+    "social_security_special_rules": false
+  },
+  "Georgia": {
+    "structure": "Flat",
+    "deduction": 24000,
+    "brackets": [
+      [
+        0,
+        0.0519
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Hawaii": {
+    "structure": "Graduated",
+    "deduction": 8800,
+    "brackets": [
+      [
+        0,
+        0.014
+      ],
+      [
+        19200,
+        0.032
+      ],
+      [
+        28800,
+        0.055
+      ],
+      [
+        38400,
+        0.064
+      ],
+      [
+        48000,
+        0.068
+      ],
+      [
+        72000,
+        0.072
+      ],
+      [
+        96000,
+        0.076
+      ],
+      [
+        250000,
+        0.079
+      ],
+      [
+        350000,
+        0.0825
+      ],
+      [
+        450000,
+        0.09
+      ],
+      [
+        550000,
+        0.1
+      ],
+      [
+        650000,
+        0.11
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Idaho": {
+    "structure": "Flat",
+    "deduction": 32200,
+    "brackets": [
+      [
+        9622,
+        0.053
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Illinois": {
+    "structure": "Flat",
+    "deduction": 0,
+    "brackets": [
+      [
+        0,
+        0.0495
+      ]
+    ],
+    "ira_retirement_income_exempt": true,
+    "social_security_special_rules": false
+  },
+  "Indiana": {
+    "structure": "Flat",
+    "deduction": 0,
+    "brackets": [
+      [
+        0,
+        0.0295
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Iowa": {
+    "structure": "Flat",
+    "deduction": 32200,
+    "brackets": [
+      [
+        0,
+        0.038
+      ]
+    ],
+    "ira_retirement_income_exempt": true,
+    "social_security_special_rules": false
+  },
+  "Kansas": {
+    "structure": "Graduated",
+    "deduction": 8240,
+    "brackets": [
+      [
+        0,
+        0.052
+      ],
+      [
+        46000,
+        0.0558
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Kentucky": {
+    "structure": "Flat",
+    "deduction": 3360,
+    "brackets": [
+      [
+        0,
+        0.035
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Louisiana": {
+    "structure": "Flat",
+    "deduction": 25750,
+    "brackets": [
+      [
+        0,
+        0.03
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Maine": {
+    "structure": "Graduated",
+    "deduction": 16700,
+    "brackets": [
+      [
+        0,
+        0.058
+      ],
+      [
+        54849,
+        0.0675
+      ],
+      [
+        129749,
+        0.0715
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Maryland": {
+    "structure": "Graduated",
+    "deduction": 6700,
+    "brackets": [
+      [
+        0,
+        0.02
+      ],
+      [
+        1000,
+        0.03
+      ],
+      [
+        2000,
+        0.04
+      ],
+      [
+        3000,
+        0.0475
+      ],
+      [
+        150000,
+        0.05
+      ],
+      [
+        175000,
+        0.0525
+      ],
+      [
+        225000,
+        0.055
+      ],
+      [
+        300000,
+        0.0575
+      ],
+      [
+        600000,
+        0.0625
+      ],
+      [
+        1200000,
+        0.065
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Massachusetts": {
+    "structure": "Graduated",
+    "deduction": 0,
+    "brackets": [
+      [
+        0,
+        0.05
+      ],
+      [
+        1083150,
+        0.09
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Michigan": {
+    "structure": "Flat",
+    "deduction": 0,
+    "brackets": [
+      [
+        0,
+        0.0425
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Minnesota": {
+    "structure": "Graduated",
+    "deduction": 30600,
+    "brackets": [
+      [
+        0,
+        0.0535
+      ],
+      [
+        48700,
+        0.068
+      ],
+      [
+        193480,
+        0.0785
+      ],
+      [
+        337930,
+        0.0985
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": true
+  },
+  "Mississippi": {
+    "structure": "Flat",
+    "deduction": 4600,
+    "brackets": [
+      [
+        10000,
+        0.04
+      ]
+    ],
+    "ira_retirement_income_exempt": true,
+    "social_security_special_rules": false
+  },
+  "Missouri": {
+    "structure": "Graduated",
+    "deduction": 32200,
+    "brackets": [
+      [
+        1348,
+        0.02
+      ],
+      [
+        2696,
+        0.025
+      ],
+      [
+        4044,
+        0.03
+      ],
+      [
+        5392,
+        0.035
+      ],
+      [
+        6740,
+        0.04
+      ],
+      [
+        8088,
+        0.045
+      ],
+      [
+        9436,
+        0.047
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Montana": {
+    "structure": "Graduated",
+    "deduction": 32200,
+    "brackets": [
+      [
+        0,
+        0.047
+      ],
+      [
+        95000,
+        0.0565
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": true
+  },
+  "Nebraska": {
+    "structure": "Graduated",
+    "deduction": 17700,
+    "brackets": [
+      [
+        0,
+        0.0246
+      ],
+      [
+        8250,
+        0.0351
+      ],
+      [
+        49530,
+        0.0455
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Nevada": {
+    "structure": "No individual income tax",
+    "deduction": 0,
+    "brackets": [
+      [
+        0,
+        0
+      ]
+    ],
+    "ira_retirement_income_exempt": true,
+    "social_security_special_rules": false
+  },
+  "New Hampshire": {
+    "structure": "No individual income tax",
+    "deduction": 0,
+    "brackets": [
+      [
+        0,
+        0
+      ]
+    ],
+    "ira_retirement_income_exempt": true,
+    "social_security_special_rules": false
+  },
+  "New Jersey": {
+    "structure": "Graduated",
+    "deduction": 0,
+    "brackets": [
+      [
+        0,
+        0.014
+      ],
+      [
+        20000,
+        0.0175
+      ],
+      [
+        50000,
+        0.0245
+      ],
+      [
+        70000,
+        0.035
+      ],
+      [
+        80000,
+        0.05525
+      ],
+      [
+        150000,
+        0.0637
+      ],
+      [
+        500000,
+        0.0897
+      ],
+      [
+        1000000,
+        0.1075
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "New Mexico": {
+    "structure": "Graduated",
+    "deduction": 32200,
+    "brackets": [
+      [
+        0,
+        0.015
+      ],
+      [
+        8000,
+        0.032
+      ],
+      [
+        25000,
+        0.043
+      ],
+      [
+        50000,
+        0.047
+      ],
+      [
+        100000,
+        0.049
+      ],
+      [
+        315000,
+        0.059
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": true
+  },
+  "New York": {
+    "structure": "Graduated",
+    "deduction": 16050,
+    "brackets": [
+      [
+        0,
+        0.039
+      ],
+      [
+        17150,
+        0.044
+      ],
+      [
+        23600,
+        0.0515
+      ],
+      [
+        27900,
+        0.054
+      ],
+      [
+        161550,
+        0.059
+      ],
+      [
+        323200,
+        0.0685
+      ],
+      [
+        2155350,
+        0.0965
+      ],
+      [
+        5000000,
+        0.103
+      ],
+      [
+        25000000,
+        0.109
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "North Carolina": {
+    "structure": "Flat",
+    "deduction": 25500,
+    "brackets": [
+      [
+        0,
+        0.0399
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "North Dakota": {
+    "structure": "Graduated",
+    "deduction": 32200,
+    "brackets": [
+      [
+        80975,
+        0.0195
+      ],
+      [
+        298075,
+        0.025
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Ohio": {
+    "structure": "Flat",
+    "deduction": 0,
+    "brackets": [
+      [
+        26050,
+        0.0275
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Oklahoma": {
+    "structure": "Graduated",
+    "deduction": 12700,
+    "brackets": [
+      [
+        7500,
+        0.025
+      ],
+      [
+        9800,
+        0.035
+      ],
+      [
+        14400,
+        0.045
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Oregon": {
+    "structure": "Graduated",
+    "deduction": 5820,
+    "brackets": [
+      [
+        0,
+        0.0475
+      ],
+      [
+        9100,
+        0.0675
+      ],
+      [
+        22800,
+        0.0875
+      ],
+      [
+        250000,
+        0.099
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Pennsylvania": {
+    "structure": "Flat",
+    "deduction": 0,
+    "brackets": [
+      [
+        0,
+        0.0307
+      ]
+    ],
+    "ira_retirement_income_exempt": true,
+    "social_security_special_rules": false
+  },
+  "Rhode Island": {
+    "structure": "Graduated",
+    "deduction": 22400,
+    "brackets": [
+      [
+        0,
+        0.0375
+      ],
+      [
+        82050,
+        0.0475
+      ],
+      [
+        186450,
+        0.0599
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": true
+  },
+  "South Carolina": {
+    "structure": "Graduated",
+    "deduction": 16700,
+    "brackets": [
+      [
+        0,
+        0
+      ],
+      [
+        3640,
+        0.03
+      ],
+      [
+        18230,
+        0.06
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "South Dakota": {
+    "structure": "No individual income tax",
+    "deduction": 0,
+    "brackets": [
+      [
+        0,
+        0
+      ]
+    ],
+    "ira_retirement_income_exempt": true,
+    "social_security_special_rules": false
+  },
+  "Tennessee": {
+    "structure": "No individual income tax",
+    "deduction": 0,
+    "brackets": [
+      [
+        0,
+        0
+      ]
+    ],
+    "ira_retirement_income_exempt": true,
+    "social_security_special_rules": false
+  },
+  "Texas": {
+    "structure": "No individual income tax",
+    "deduction": 0,
+    "brackets": [
+      [
+        0,
+        0
+      ]
+    ],
+    "ira_retirement_income_exempt": true,
+    "social_security_special_rules": false
+  },
+  "Utah": {
+    "structure": "Flat",
+    "deduction": 0,
+    "brackets": [
+      [
+        0,
+        0.045
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": true
+  },
+  "Vermont": {
+    "structure": "Graduated",
+    "deduction": 15300,
+    "brackets": [
+      [
+        0,
+        0.0335
+      ],
+      [
+        82500,
+        0.066
+      ],
+      [
+        199450,
+        0.076
+      ],
+      [
+        304000,
+        0.0875
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": true
+  },
+  "Virginia": {
+    "structure": "Graduated",
+    "deduction": 17500,
+    "brackets": [
+      [
+        0,
+        0.02
+      ],
+      [
+        3000,
+        0.03
+      ],
+      [
+        5000,
+        0.05
+      ],
+      [
+        17000,
+        0.0575
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Washington": {
+    "structure": "Capital gains only",
+    "deduction": 0,
+    "brackets": [
+      [
+        0,
+        0.07
+      ],
+      [
+        1000000,
+        0.09
+      ]
+    ],
+    "ira_retirement_income_exempt": true,
+    "social_security_special_rules": false
+  },
+  "West Virginia": {
+    "structure": "Graduated",
+    "deduction": 0,
+    "brackets": [
+      [
+        0,
+        0.0222
+      ],
+      [
+        10000,
+        0.0296
+      ],
+      [
+        25000,
+        0.0333
+      ],
+      [
+        40000,
+        0.0444
+      ],
+      [
+        60000,
+        0.0482
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Wisconsin": {
+    "structure": "Graduated",
+    "deduction": 25840,
+    "brackets": [
+      [
+        0,
+        0.035
+      ],
+      [
+        20150,
+        0.044
+      ],
+      [
+        69260,
+        0.053
+      ],
+      [
+        443630,
+        0.0765
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  },
+  "Wyoming": {
+    "structure": "No individual income tax",
+    "deduction": 0,
+    "brackets": [
+      [
+        0,
+        0
+      ]
+    ],
+    "ira_retirement_income_exempt": true,
+    "social_security_special_rules": false
+  },
+  "District of Columbia": {
+    "structure": "Graduated",
+    "deduction": 32200,
+    "brackets": [
+      [
+        0,
+        0.04
+      ],
+      [
+        10000,
+        0.06
+      ],
+      [
+        40000,
+        0.065
+      ],
+      [
+        60000,
+        0.085
+      ],
+      [
+        250000,
+        0.0925
+      ],
+      [
+        500000,
+        0.0975
+      ],
+      [
+        1000000,
+        0.1075
+      ]
+    ],
+    "ira_retirement_income_exempt": false,
+    "social_security_special_rules": false
+  }
+}
